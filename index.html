@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日本の地理クイズ</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ホーム画面に追加してアプリのように使うための設定 -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0284c7">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <!-- iPhone / iPad 用 -->
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="地理クイズ">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+  <main class="card">
+    <h1>日本の地理クイズ</h1>
+
+    <!-- クイズ画面 -->
+    <section id="quiz">
+      <p id="progress" class="progress"></p>
+      <!-- 制限時間の表示 -->
+      <div class="timer">
+        <p id="timer-text" class="timer-text"></p>
+        <div class="timer-bar"><div id="timer-fill" class="timer-fill"></div></div>
+      </div>
+      <h2 id="question" class="question"></h2>
+      <div id="choices" class="choices"></div>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+      <button id="next-btn" class="main-btn" hidden>次の問題へ</button>
+    </section>
+
+    <!-- 結果画面 -->
+    <section id="result" hidden>
+      <h2>結果</h2>
+      <p id="score" class="score"></p>
+      <p id="message" class="message"></p>
+      <button id="retry-btn" class="main-btn">もう一度</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

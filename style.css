@@ -1,0 +1,169 @@
+/* 全体の基本設定 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  background: linear-gradient(135deg, #e0f2fe, #f0fdf4);
+  color: #1f2937;
+}
+
+/* クイズのカード */
+.card {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin: 0 0 16px;
+  color: #0369a1;
+}
+
+.progress {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* 制限時間 */
+.timer {
+  margin: 0 0 16px;
+}
+
+.timer-text {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #0369a1;
+}
+
+.timer-bar {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background: #38bdf8;
+  border-radius: 999px;
+  transition: width 1s linear;
+}
+
+/* 残り3秒以下で赤くする */
+.timer.danger .timer-text {
+  color: #dc2626;
+}
+
+.timer.danger .timer-fill {
+  background: #ef4444;
+}
+
+.question {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+/* 選択肢ボタン */
+.choices {
+  display: grid;
+  gap: 12px;
+}
+
+.choice-btn {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 1rem;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.choice-btn:hover:not(:disabled) {
+  background: #e0f2fe;
+  border-color: #38bdf8;
+}
+
+.choice-btn:disabled {
+  cursor: default;
+}
+
+.choice-btn.correct {
+  background: #dcfce7;
+  border-color: #22c55e;
+  font-weight: bold;
+}
+
+.choice-btn.wrong {
+  background: #fee2e2;
+  border-color: #ef4444;
+}
+
+/* 正解・不正解の表示 */
+.feedback {
+  min-height: 1.6em;
+  margin: 16px 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.feedback.correct {
+  color: #16a34a;
+}
+
+.feedback.wrong {
+  color: #dc2626;
+}
+
+/* 「次へ」「もう一度」ボタン */
+.main-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  background: #0284c7;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.main-btn:hover {
+  background: #0369a1;
+}
+
+/* 結果画面 */
+.score {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #0369a1;
+  margin: 8px 0;
+}
+
+.message {
+  margin: 0 0 24px;
+}
+
+/* hidden属性のついた要素は確実に隠す */
+[hidden] {
+  display: none !important;
+}
