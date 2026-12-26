@@ -124,7 +124,7 @@ const questions = [
 
 const QUESTION_COUNT = 10; // 1回に出す問題の数
 const TIME_LIMIT = 10;     // 1問あたりの制限時間（秒）
-const AUTO_NEXT_DELAY = 1500; // 正解したあと次へ進むまでの時間（ミリ秒。1500 = 1.5秒）
+const AUTO_NEXT_DELAY = 700; // 正解したあと次へ進むまでの時間（ミリ秒。700 = 0.7秒）
 
 const BEST_SCORE_KEY = "geo-quiz-best-score"; // 最高得点をブラウザに保存するときの名前
 
@@ -144,6 +144,7 @@ const feedbackEl = document.getElementById("feedback");
 const explanationEl = document.getElementById("explanation");
 const nextBtn = document.getElementById("next-btn");
 const scoreEl = document.getElementById("score");
+const rateEl = document.getElementById("rate");
 const messageEl = document.getElementById("message");
 const retryBtn = document.getElementById("retry-btn");
 const timerEl = document.querySelector(".timer");
@@ -314,6 +315,7 @@ function showResult() {
   quizSection.hidden = true;
   resultSection.hidden = false;
   scoreEl.textContent = `${score} / ${quizQuestions.length} 点`;
+  rateEl.textContent = `正解率 ${Math.round((score / quizQuestions.length) * 100)}%`;
 
   // 最高得点を更新したら保存して「新記録！」を出す（0点のときは記録しない）
   const best = loadBestScore();
