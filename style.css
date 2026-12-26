@@ -163,6 +163,57 @@ h1 {
   background: #0369a1;
 }
 
+/* 控えめなボタン（記録をリセット・最初の画面へ） */
+.sub-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  font-size: 0.95rem;
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #475569;
+  cursor: pointer;
+}
+
+.sub-btn:hover {
+  background: #f1f5f9;
+}
+
+/* 最初の画面 */
+.intro {
+  margin: 0 0 20px;
+  line-height: 1.7;
+}
+
+.best-box {
+  margin: 0 0 24px;
+  padding: 16px;
+  background: #f0f9ff;
+  border-radius: 12px;
+}
+
+.best-label {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.best-score {
+  margin: 4px 0 0;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #0369a1;
+}
+
+/* 新記録 */
+.new-record {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #ea580c;
+}
+
 /* 結果画面 */
 .score {
   font-size: 2.2rem;

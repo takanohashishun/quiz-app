@@ -126,7 +126,15 @@ const QUESTION_COUNT = 10; // 1回に出す問題の数
 const TIME_LIMIT = 10;     // 1問あたりの制限時間（秒）
 const AUTO_NEXT_DELAY = 1500; // 正解したあと次へ進むまでの時間（ミリ秒。1500 = 1.5秒）
 
+const BEST_SCORE_KEY = "geo-quiz-best-score"; // 最高得点をブラウザに保存するときの名前
+
 // 画面の部品を取得
+const startSection = document.getElementById("start");
+const bestScoreEl = document.getElementById("best-score");
+const startBtn = document.getElementById("start-btn");
+const resetBtn = document.getElementById("reset-btn");
+const newRecordEl = document.getElementById("new-record");
+const homeBtn = document.getElementById("home-btn");
 const quizSection = document.getElementById("quiz");
 const resultSection = document.getElementById("result");
 const progressEl = document.getElementById("progress");
@@ -148,6 +156,45 @@ let score = 0;          // 正解数
 let timeLeft = 0;       // 残り時間（秒）
 let timerId = null;     // タイマーの番号（止めるときに使う）
 let autoNextId = null;  // 正解後に自動で進むための予約の番号
+
+// 保存されている最高得点を読む（まだ記録がなければ null）
+function loadBestScore() {
+  try {
+    const saved = localStorage.getItem(BEST_SCORE_KEY);
+    return saved === null ? null : Number(saved);
+  } catch (e) {
+    return null; // 保存が使えないブラウザでも止まらないようにする
+  }
+}
+
+// 最高得点を保存する
+function saveBestScore(value) {
+  try {
+    localStorage.setItem(BEST_SCORE_KEY, String(value));
+  } catch (e) {
+    // 保存できなくてもクイズは続けられるので何もしない
+  }
+}
+
+// 最高得点の記録を消す
+function clearBestScore() {
+  try {
+    localStorage.removeItem(BEST_SCORE_KEY);
+  } catch (e) {
+    // 何もしない
+  }
+}
+
+// 最初の画面を表示する
+function showStart() {
+  stopTimer();
+  clearTimeout(autoNextId);
+  const best = loadBestScore();
+  bestScoreEl.textContent = best === null ? "まだ記録がありません" : `${best} / ${QUESTION_COUNT} 点`;
+  quizSection.hidden = true;
+  resultSection.hidden = true;
+  startSection.hidden = false;
+}
 
 // 配列の順番をランダムに並べかえた新しい配列を返す
 function shuffle(array) {
@@ -268,6 +315,14 @@ function showResult() {
   resultSection.hidden = false;
   scoreEl.textContent = `${score} / ${quizQuestions.length} 点`;
 
+  // 最高得点を更新したら保存して「新記録！」を出す（0点のときは記録しない）
+  const best = loadBestScore();
+  const isNewRecord = score > 0 && (best === null || score > best);
+  if (isNewRecord) {
+    saveBestScore(score);
+  }
+  newRecordEl.hidden = !isNewRecord;
+
   if (score === quizQuestions.length) {
     messageEl.textContent = "全問正解！すばらしい！🎉";
   } else if (score >= quizQuestions.length * 0.7) {
@@ -283,6 +338,7 @@ function startQuiz() {
   quizQuestions = shuffle(questions).slice(0, QUESTION_COUNT);
   current = 0;
   score = 0;
+  startSection.hidden = true;
   resultSection.hidden = true;
   quizSection.hidden = false;
   showQuestion();
@@ -302,8 +358,23 @@ function goNext() {
 // 「次へ」ボタン
 nextBtn.addEventListener("click", goNext);
 
-// 「もう一度」ボタン
+// 「スタート」「もう一度」ボタン
+startBtn.addEventListener("click", startQuiz);
 retryBtn.addEventListener("click", startQuiz);
 
-// ページを開いたらスタート
-startQuiz();
+// 「最初の画面へ」ボタン
+homeBtn.addEventListener("click", showStart);
+
+// 「記録をリセット」ボタン（まちがって押したときのために確認する）
+resetBtn.addEventListener("click", () => {
+  if (loadBestScore() === null) {
+    return; // 記録がなければ何もしない
+  }
+  if (confirm("最高得点の記録をリセットしますか？")) {
+    clearBestScore();
+    showStart();
+  }
+});
+
+// ページを開いたら最初の画面を表示
+showStart();

@@ -21,8 +21,19 @@
   <main class="card">
     <h1>日本の地理クイズ</h1>
 
+    <!-- 最初の画面 -->
+    <section id="start">
+      <p class="intro">全20問の中からランダムに10問出題します。<br>1問の制限時間は10秒です。</p>
+      <div class="best-box">
+        <p class="best-label">最高得点</p>
+        <p id="best-score" class="best-score"></p>
+      </div>
+      <button id="start-btn" class="main-btn">スタート</button>
+      <button id="reset-btn" class="sub-btn">記録をリセット</button>
+    </section>
+
     <!-- クイズ画面 -->
-    <section id="quiz">
+    <section id="quiz" hidden>
       <p id="progress" class="progress"></p>
       <!-- 制限時間の表示 -->
       <div class="timer">
@@ -39,9 +50,11 @@
     <!-- 結果画面 -->
     <section id="result" hidden>
       <h2>結果</h2>
+      <p id="new-record" class="new-record" hidden>🎉 新記録！</p>
       <p id="score" class="score"></p>
       <p id="message" class="message"></p>
       <button id="retry-btn" class="main-btn">もう一度</button>
+      <button id="home-btn" class="sub-btn">最初の画面へ</button>
     </section>
   </main>
 
