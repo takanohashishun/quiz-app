@@ -134,6 +134,18 @@ h1 {
   color: #dc2626;
 }
 
+/* 解説 */
+.explanation {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: #f1f5f9;
+  border-left: 4px solid #38bdf8;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
 /* 「次へ」「もう一度」ボタン */
 .main-btn {
   width: 100%;
